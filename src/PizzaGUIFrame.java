@@ -106,10 +106,6 @@ public class PizzaGUIFrame extends JFrame {
                 }
             }
 
-            if (toppingCount == 0) {
-                JOptionPane.showMessageDialog(PizzaGUIFrame.this, "Please select at least one topping.");
-                return;
-            }
 
             double subTotal = basePrice + toppingCount;
             double tax = subTotal * TAX_RATE;
