@@ -17,7 +17,6 @@ public class PizzaGUIFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
-        // --- Crust Panel ---
         JPanel crustPanel = new JPanel(new GridLayout(3, 1));
         crustPanel.setBorder(new TitledBorder("Crust Type"));
         ButtonGroup crustGroup = new ButtonGroup();
@@ -31,14 +30,12 @@ public class PizzaGUIFrame extends JFrame {
         crustPanel.add(regularCrust);
         crustPanel.add(deepDishCrust);
 
-        // --- Size Panel ---
         JPanel sizePanel = new JPanel();
         sizePanel.setBorder(new TitledBorder("Pizza Size"));
         String[] sizes = {"Small - $8.00", "Medium - $12.00", "Large - $16.00", "Super - $20.00"};
         sizeBox = new JComboBox<>(sizes);
         sizePanel.add(sizeBox);
 
-        // --- Toppings Panel ---
         JPanel toppingPanel = new JPanel(new GridLayout(3, 2));
         toppingPanel.setBorder(new TitledBorder("Toppings ($1 each)"));
         String[] toppingNames = {"Eyeballs", "Pineapple", "Pig's Feet", "Butter", "Zombie Brains", "Dragon Scales"};
@@ -48,15 +45,12 @@ public class PizzaGUIFrame extends JFrame {
             toppingPanel.add(toppings[i]);
         }
 
-        // --- Output Area Panel ---
         JPanel outputPanel = new JPanel(new BorderLayout());
         outputPanel.setBorder(new TitledBorder("Order Receipt"));
         outputArea = new JTextArea(12, 40);
-        outputArea.setEditable(false);
         JScrollPane scrollPane = new JScrollPane(outputArea);
         outputPanel.add(scrollPane);
 
-        // --- Buttons Panel ---
         JPanel buttonPanel = new JPanel();
         JButton orderBtn = new JButton("Order");
         JButton clearBtn = new JButton("Clear");
@@ -66,7 +60,6 @@ public class PizzaGUIFrame extends JFrame {
         buttonPanel.add(clearBtn);
         buttonPanel.add(quitBtn);
 
-        // --- Add Panels to Frame ---
         JPanel topPanel = new JPanel(new GridLayout(1, 3, 10, 10));
         topPanel.add(crustPanel);
         topPanel.add(sizePanel);
@@ -76,7 +69,6 @@ public class PizzaGUIFrame extends JFrame {
         add(outputPanel, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.SOUTH);
 
-        // --- Button Logic ---
         orderBtn.addActionListener(new OrderHandler());
         clearBtn.addActionListener(e -> clearForm());
         quitBtn.addActionListener(e -> quitProgram());
@@ -123,7 +115,6 @@ public class PizzaGUIFrame extends JFrame {
             double tax = subTotal * TAX_RATE;
             double total = subTotal + tax;
 
-            // Format the receipt
             String receipt = String.format("""
                     =========================================
                     Type of Crust & Size             Price
